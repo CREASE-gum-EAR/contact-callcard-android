@@ -1,0 +1,23 @@
+# Patterns without a leading slash also apply inside tools/.
+
+# Build output: recreated from source by Gradle
+build/
+.gradle/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Settings for one computer or editor
+.idea/
+*.iml
+local.properties
+
+# Release signing: never commit these
+keystore.properties
+*.jks
+*.keystore
+
+# Call logs contain real names and phone numbers
+*.log
+spike-log*.txt

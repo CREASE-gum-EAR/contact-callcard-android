@@ -1,0 +1,8 @@
+# Store text with consistent line endings, whichever system it was edited on.
+* text=auto
+
+# The wrapper scripts only run with the line endings their system expects.
+gradlew text eol=lf
+*.bat text eol=crlf
+
+*.jar binary
