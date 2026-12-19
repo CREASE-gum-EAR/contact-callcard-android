@@ -5,6 +5,9 @@ build/
 .gradle/
 .kotlin/
 captures/
+# Where Android Studio's "Generate Signed APK" wizard saves its output
+/app/debug/
+/app/release/
 *.apk
 *.aab
 

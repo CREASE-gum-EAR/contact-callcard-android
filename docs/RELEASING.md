@@ -24,7 +24,8 @@ Android only installs an update if it is signed with the same key as the install
 
 1. In Android Studio, choose **Build → Generate Signed App Bundle or APK → APK → Next → Create new**.
 2. Save the key **outside this repository**, for example `C:/Users/you/keys/callcard.jks`. Use the alias `callcard`.
-3. Create `keystore.properties` in the top folder of the repository. Git ignores this file. Use forward slashes:
+3. Optional, only for building releases from a terminal: create `keystore.properties` in the top folder of the
+   repository. Git ignores this file. Use forward slashes:
 
    ```properties
    storeFile=C:/Users/you/keys/callcard.jks
@@ -40,9 +41,11 @@ Android only installs an update if it is signed with the same key as the install
 
 1. Raise `versionCode` and `versionName`. The first release can use the numbers already there.
 2. In `CHANGELOG.md`, rename **Unreleased** to the version and date, and add a new empty **Unreleased** heading above.
-3. Build the APK: `.\gradlew clean assembleRelease`
-4. Find it at `app/build/outputs/apk/release/app-release.apk`. If the name ends in `-unsigned.apk`,
-   `keystore.properties` is missing.
+3. Build the APK in one of two ways:
+   - **Android Studio:** choose **Build → Generate Signed App Bundle or APK → APK**, pick your key, then **release**.
+   - **Terminal:** run `.\gradlew clean assembleRelease`. This needs `keystore.properties`.
+4. Find `app-release.apk` in `app/release/` (Android Studio) or `app/build/outputs/apk/release/` (terminal). If the name
+   ends in `-unsigned.apk`, `keystore.properties` is missing.
 5. Install it on a phone and run the checks in [TESTING.md](TESTING.md).
 6. Commit the changes, push, and wait for the green tick on GitHub.
 7. On GitHub, choose **Releases → Draft a new release**. Type a new tag such as `v1.0.0` with `main` as the target.

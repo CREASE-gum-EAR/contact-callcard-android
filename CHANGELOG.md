@@ -4,7 +4,9 @@ What changed in each version, newest first. Version numbers follow [Semantic Ver
 
 ## Unreleased
 
-First version, planned as 1.0.0.
+## 1.0.0 (2026-12-19)
+
+First release.
 
 - Shows a card with chosen contact fields for carrier and Google Voice calls, including on the lock screen.
 - Settings for fields, order, labels, text size, number of lines, photo, theme and position.
